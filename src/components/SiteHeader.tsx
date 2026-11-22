@@ -14,7 +14,7 @@ const NAV = [
   { to: "/my-bookings", label: "My Bookings" },
   { to: "/wallet", label: "Wallet" },
   { to: "/location", label: "Location" },
-  { to: "/support", label: "Support" },
+  { to: "/reviews", label: "Reviews" },
 ] as const;
 
 export function SiteHeader() {

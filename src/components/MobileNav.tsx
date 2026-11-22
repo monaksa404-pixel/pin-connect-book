@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { CalendarDays, Home, LayoutGrid, MapPin, MessageCircle, ShoppingCart, Wallet } from "lucide-react";
+import { CalendarDays, Home, LayoutGrid, MapPin, ShoppingCart, Star, Wallet } from "lucide-react";
 import { useCart } from "@/lib/cart";
 
 const ITEMS = [
@@ -9,7 +9,7 @@ const ITEMS = [
   { to: "/wallet", label: "Wallet", icon: Wallet },
   { to: "/cart", label: "Cart", icon: ShoppingCart },
   { to: "/location", label: "Location", icon: MapPin },
-  { to: "/support", label: "Live Chat", icon: MessageCircle },
+  { to: "/reviews", label: "Reviews", icon: Star },
 ] as const;
 
 export function MobileNav() {

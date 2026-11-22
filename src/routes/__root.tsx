@@ -19,6 +19,7 @@ import { isSupabaseConfigured } from "@/lib/supabase";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileNav } from "@/components/MobileNav";
+import { LiveSupportButton } from "@/components/LiveSupportButton";
 import { Toaster } from "@/components/ui/sonner";
 import { ReasonPopup } from "@/components/ReasonPopup";
 
@@ -152,6 +153,7 @@ function RootComponent() {
             <Outlet />
           </main>
           {!isAdmin && <SiteFooter />}
+          {!isAdmin && <LiveSupportButton />}
           {!isAdmin && <MobileNav />}
           <ReasonPopup />
           <Toaster richColors position="top-center" />

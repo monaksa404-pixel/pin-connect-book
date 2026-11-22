@@ -18,6 +18,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { ReviewsAdmin } from "@/components/ReviewsAdmin";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -50,7 +51,7 @@ function Admin() {
       <div className="mx-auto max-w-7xl px-4 py-6">
         <Tabs defaultValue="bookings">
           <TabsList className="mb-6 flex h-auto flex-wrap justify-start gap-1 rounded-2xl bg-[#ffe4f2] p-1">
-            {([["bookings", "Bookings"], ["customers", "Customers"], ["locations", "Locations"], ["whatsapp", "WhatsApp"], ["banks", "Banks"], ["wallet", "Wallet"], ["withdrawals", "Withdrawals"], ["services", "Services"], ["sliders", "Sliders"], ["settings", "Settings"], ["support", "Support"], ["telegram", "Telegram"]] as const).map(([t, label]) => (
+            {([["bookings", "Bookings"], ["customers", "Customers"], ["locations", "Locations"], ["whatsapp", "WhatsApp"], ["banks", "Banks"], ["wallet", "Wallet"], ["withdrawals", "Withdrawals"], ["services", "Services"], ["sliders", "Sliders"], ["settings", "Settings"], ["support", "Support"], ["reviews", "Reviews"], ["telegram", "Telegram"]] as const).map(([t, label]) => (
               <TabsTrigger key={t} value={t}>{label}</TabsTrigger>
             ))}
           </TabsList>
@@ -65,6 +66,7 @@ function Admin() {
           <TabsContent value="sliders"><SlidersTab /></TabsContent>
           <TabsContent value="settings"><SettingsTab /></TabsContent>
           <TabsContent value="support"><SupportTab /></TabsContent>
+          <TabsContent value="reviews"><ReviewsAdmin /></TabsContent>
           <TabsContent value="telegram"><TelegramTab /></TabsContent>
         </Tabs>
       </div>

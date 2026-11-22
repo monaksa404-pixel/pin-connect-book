@@ -1199,6 +1199,40 @@ drop policy if exists "services public read" on public.services;
 create policy "services public read" on public.services for select to anon, authenticated
   using (true);
 
+create table if not exists public.reviews (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users(id) on delete set null,
+  customer_name text not null,
+  rating int not null check (rating between 1 and 5),
+  body text not null check (char_length(body) between 2 and 2000),
+  images text[] not null default '{}',
+  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  source text not null default 'customer' check (source in ('customer', 'admin')),
+  created_at timestamptz not null default now()
+);
+alter table public.reviews enable row level security;
+drop policy if exists "reviews read" on public.reviews;
+create policy "reviews read" on public.reviews for select to anon, authenticated
+  using (status = 'approved' or user_id = auth.uid() or public.has_role(auth.uid(), 'admin'));
+drop policy if exists "reviews insert own" on public.reviews;
+create policy "reviews insert own" on public.reviews for insert to authenticated
+  with check (user_id = auth.uid() and status = 'pending' and source = 'customer');
+drop policy if exists "reviews admin write" on public.reviews;
+create policy "reviews admin write" on public.reviews for all to authenticated
+  using (public.has_role(auth.uid(), 'admin'))
+  with check (public.has_role(auth.uid(), 'admin'));
+
+drop policy if exists "media review upload" on storage.objects;
+create policy "media review upload" on storage.objects for insert to authenticated
+  with check (
+    bucket_id = 'media'
+    and (storage.foldername(name))[1] = 'reviews'
+    and (
+      (storage.foldername(name))[2] = auth.uid()::text
+      or public.has_role(auth.uid(), 'admin')
+    )
+  );
+
 -- =====================================================================
 -- SETUP CHECKLIST (do once in Supabase dashboard)
 -- 1. Authentication → Sign In / Providers → Email → turn OFF "Confirm email"

@@ -20,6 +20,7 @@ import { Route as MyBookingsRouteImport } from './routes/my-bookings'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as WalletRouteImport } from './routes/wallet'
 
@@ -78,6 +79,11 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupportRoute = SupportRouteImport.update({
   id: '/support',
   path: '/support',
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
   '/notifications': typeof NotificationsRoute
+  '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
   '/notifications': typeof NotificationsRoute
+  '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
   '/notifications': typeof NotificationsRoute
+  '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/my-bookings'
     | '/notifications'
+    | '/reviews'
     | '/services'
     | '/signup'
     | '/support'
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/my-bookings'
     | '/notifications'
+    | '/reviews'
     | '/services'
     | '/signup'
     | '/support'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/my-bookings'
     | '/notifications'
+    | '/reviews'
     | '/services'
     | '/signup'
     | '/support'
@@ -193,6 +205,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MyBookingsRoute: typeof MyBookingsRoute
   NotificationsRoute: typeof NotificationsRoute
+  ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRoute
   SignupRoute: typeof SignupRoute
   SupportRoute: typeof SupportRoute
@@ -264,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -305,6 +325,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MyBookingsRoute: MyBookingsRoute,
   NotificationsRoute: NotificationsRoute,
+  ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRoute,
   SignupRoute: SignupRoute,
   SupportRoute: SupportRoute,
