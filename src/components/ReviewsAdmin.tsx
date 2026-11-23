@@ -51,12 +51,13 @@ export function ReviewsAdmin() {
               <div>
                 <p className="font-semibold">{r.customer_name}</p>
                 <p className="text-xs text-[#9a5b78]">{fmtWhen(r.created_at)}</p>
-                <p className="text-[#f5b400]">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)} <span className="text-[#3d2030]">{r.rating.toFixed(1)}</span></p>
+                <p className="text-lg text-[#f5b400]">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
+                <p className="text-xs text-[#9a5b78]">{ratingLabel(r.rating)}</p>
               </div>
               <span className={`rounded-full px-2 py-1 text-xs font-semibold ${r.status === "approved" ? "bg-emerald-100 text-emerald-700" : r.status === "rejected" ? "bg-red-100 text-red-600" : "bg-amber-100 text-amber-700"}`}>{r.status}</span>
             </div>
             <p className="mt-2 text-sm">{r.body}</p>
-            {r.images?.length > 0 && <div className="mt-2 flex gap-2">{r.images.map((src) => <img key={src} src={src} alt="" className="h-14 w-14 rounded-lg object-cover" />)}</div>}
+            {r.images?.length > 0 && <div className="mt-2 flex gap-2">{r.images.map((src) => <a key={src} href={src} target="_blank" rel="noreferrer"><img src={src} alt="" className="h-14 w-14 rounded-lg object-cover" /></a>)}</div>}
             <div className="mt-3 flex flex-wrap gap-2">
               {r.status !== "approved" && <Button size="sm" onClick={() => saveStatus(r.id, "approved")}>Approve</Button>}
               {r.status !== "rejected" && <Button size="sm" variant="outline" onClick={() => saveStatus(r.id, "rejected")}>Reject</Button>}
@@ -80,6 +81,10 @@ export function ReviewsAdmin() {
       {edit && <ReviewForm title="Edit Review" review={edit} onClose={() => setEdit(null)} />}
     </div>
   );
+}
+
+function ratingLabel(n: number) {
+  return ["", "⭐ 1 Star – Poor", "⭐⭐ 2 Stars – Fair", "⭐⭐⭐ 3 Stars – Good", "⭐⭐⭐⭐ 4 Stars – Very Good", "⭐⭐⭐⭐⭐ 5 Stars – Excellent"][n] || "";
 }
 
 function ReviewForm({ title, review, onClose }: { title: string; review?: Review; onClose: () => void }) {
@@ -123,7 +128,7 @@ function ReviewForm({ title, review, onClose }: { title: string; review?: Review
         <div className="flex items-center justify-between"><h2 className="text-xl font-semibold">{title}</h2><button type="button" onClick={onClose}>×</button></div>
         <div className="mt-4 space-y-3">
           <div><Label>Customer Name</Label><Input value={name} onChange={(e) => setName(e.target.value)} /></div>
-          <div><Label>Star Rating</Label><div className="mt-1 flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" onClick={() => setRating(n)} className={n <= rating ? "text-[#f5b400]" : "text-pink-200"}>★</button>)}</div></div>
+          <div><Label>Star Rating</Label><div className="mt-1 flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" onClick={() => setRating(n)} className={`text-3xl leading-none ${n <= rating ? "text-[#f5b400]" : "text-pink-200"}`}>★</button>)}</div><p className="mt-1 text-sm font-medium">{ratingLabel(rating)}</p></div>
           <div><Label>Review Text</Label><textarea value={body} onChange={(e) => setBody(e.target.value)} className="mt-1 h-28 w-full rounded-xl border p-3 text-sm" /></div>
           <div className="grid grid-cols-2 gap-2"><div><Label>Date</Label><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div><div><Label>Time</Label><Input type="time" value={time} onChange={(e) => setTime(e.target.value)} /></div></div>
           <div>

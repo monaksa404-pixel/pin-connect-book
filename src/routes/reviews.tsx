@@ -36,6 +36,7 @@ function ReviewsPage() {
   const [body, setBody] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
+  const [photo, setPhoto] = useState<string | null>(null);
 
   const { data: reviews = [] } = useQuery({
     queryKey: ["reviews", user?.id],
@@ -117,13 +118,14 @@ function ReviewsPage() {
               <div>
                 <p className="font-semibold text-[#3d2030]">{r.customer_name}</p>
                 <Stars value={r.rating} />
+                <p className="text-xs text-[#9a5b78]">{ratingLabel(r.rating)}</p>
               </div>
               <p className="text-xs text-[#9a5b78]">{fmtWhen(r.created_at)}</p>
             </div>
             <p className="mt-2 text-sm text-[#5c2344]">{r.body}</p>
             {r.images?.length > 0 && (
               <div className="mt-3 flex gap-2 overflow-x-auto">
-                {r.images.map((src) => <img key={src} src={src} alt="" className="h-16 w-16 rounded-xl object-cover" />)}
+                {r.images.map((src) => <button key={src} type="button" onClick={() => setPhoto(src)}><img src={src} alt="" className="h-16 w-16 rounded-xl object-cover" /></button>)}
               </div>
             )}
           </article>
@@ -136,7 +138,8 @@ function ReviewsPage() {
             <p className="mt-3 text-sm">Name</p>
             <p className="mt-1 rounded-xl bg-[#fff0f6] px-3 py-2 text-sm">{profile?.full_name || "Customer"}</p>
             <p className="mt-3 text-sm">Rating</p>
-            <div className="mt-1 flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" onClick={() => setRating(n)}><Star className={`h-7 w-7 ${n <= rating ? "fill-[#f5b400] text-[#f5b400]" : "text-pink-200"}`} /></button>)}</div>
+            <div className="mt-1 flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" onClick={() => setRating(n)}><Star className={`h-10 w-10 ${n <= rating ? "fill-[#f5b400] text-[#f5b400]" : "text-pink-200"}`} /></button>)}</div>
+            <p className="mt-1 text-sm font-medium text-[#5c2344]">{ratingLabel(rating)}</p>
             <p className="mt-3 text-sm">Review</p>
             <textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} className="mt-1 h-28 w-full rounded-xl border border-pink-100 p-3 text-sm" />
             <p className="mt-3 text-sm">Images</p>
@@ -145,8 +148,14 @@ function ReviewsPage() {
           </div>
         </div>
       )}
+      {photo && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4" onClick={() => setPhoto(null)}>
+          <button type="button" className="absolute right-4 top-4 text-white" onClick={() => setPhoto(null)} aria-label="Close"><X /></button>
+          <img src={photo} alt="" className="max-h-[85vh] max-w-full rounded-2xl object-contain" />
+        </div>
+      )}
       {thanks && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="relative w-full max-w-md rounded-3xl bg-white p-8 text-center">
             <button type="button" className="absolute right-4 top-4" onClick={() => setThanks(false)} aria-label="Close"><X /></button>
             <p className="text-xl font-semibold">Thank You for Reviewing Us! ❤️</p>
@@ -156,6 +165,10 @@ function ReviewsPage() {
       )}
     </div>
   );
+}
+
+function ratingLabel(n: number) {
+  return ["", "⭐ 1 Star – Poor", "⭐⭐ 2 Stars – Fair", "⭐⭐⭐ 3 Stars – Good", "⭐⭐⭐⭐ 4 Stars – Very Good", "⭐⭐⭐⭐⭐ 5 Stars – Excellent"][n] || "";
 }
 
 function Stars({ value }: { value: number }) {

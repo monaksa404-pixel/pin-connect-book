@@ -11,11 +11,11 @@ export function LiveSupportButton() {
   return (
     <Link
       to="/support"
-      className="fixed bottom-24 right-3 z-40 flex items-center gap-2 rounded-full bg-[#ff4d94] px-4 py-3 text-sm font-semibold text-white shadow-lg md:bottom-8 md:right-6"
+      aria-label="Live Support"
+      className="fixed bottom-24 right-3 z-40 grid h-12 w-12 place-items-center rounded-full bg-[#ff4d94] text-white shadow-lg md:bottom-8 md:right-6"
     >
       <Headphones className="h-5 w-5" />
-      Live Support
-      <span className={`h-2.5 w-2.5 rounded-full ${online ? "bg-emerald-300" : "bg-white/60"}`} />
+      <span className={`absolute right-1 top-1 h-2.5 w-2.5 rounded-full border-2 border-[#ff4d94] ${online ? "bg-emerald-300" : "bg-white/60"}`} />
     </Link>
   );
 }
