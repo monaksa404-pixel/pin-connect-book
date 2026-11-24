@@ -51,8 +51,8 @@ export function ReviewsAdmin() {
               <div>
                 <p className="font-semibold">{r.customer_name}</p>
                 <p className="text-xs text-[#9a5b78]">{fmtWhen(r.created_at)}</p>
-                <p className="text-lg text-[#f5b400]">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
-                <p className="text-xs text-[#9a5b78]">{ratingLabel(r.rating)}</p>
+                <p className="text-lg">{Array.from({ length: 5 }, (_, i) => <span key={i} className={i < Number(r.rating) ? "text-[#f5b400]" : "text-pink-200"}>{i < Number(r.rating) ? "★" : "☆"}</span>)}</p>
+                <p className="text-sm font-medium">{ratingLabel(Number(r.rating))}</p>
               </div>
               <span className={`rounded-full px-2 py-1 text-xs font-semibold ${r.status === "approved" ? "bg-emerald-100 text-emerald-700" : r.status === "rejected" ? "bg-red-100 text-red-600" : "bg-amber-100 text-amber-700"}`}>{r.status}</span>
             </div>
@@ -84,7 +84,8 @@ export function ReviewsAdmin() {
 }
 
 function ratingLabel(n: number) {
-  return ["", "⭐ 1 Star – Poor", "⭐⭐ 2 Stars – Fair", "⭐⭐⭐ 3 Stars – Good", "⭐⭐⭐⭐ 4 Stars – Very Good", "⭐⭐⭐⭐⭐ 5 Stars – Excellent"][n] || "";
+  const labels = ["", "⭐ 1 Star – Poor", "⭐⭐ 2 Stars – Fair", "⭐⭐⭐ 3 Stars – Good", "⭐⭐⭐⭐ 4 Stars – Very Good", "⭐⭐⭐⭐⭐ 5 Stars – Excellent"];
+  return labels[Math.round(Number(n))] || labels[5];
 }
 
 function ReviewForm({ title, review, onClose }: { title: string; review?: Review; onClose: () => void }) {
