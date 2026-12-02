@@ -52,7 +52,7 @@ export function ReviewsAdmin() {
                 <p className="font-semibold">{r.customer_name}</p>
                 <p className="text-xs text-[#9a5b78]">{fmtWhen(r.created_at)}</p>
                 <p className="text-lg">{Array.from({ length: 5 }, (_, i) => <span key={i} className={i < Number(r.rating) ? "text-[#f5b400]" : "text-pink-200"}>{i < Number(r.rating) ? "★" : "☆"}</span>)}</p>
-                <p className="text-sm font-medium">{ratingLabel(Number(r.rating))}</p>
+                <p className="text-sm font-semibold text-[#5c2344]">{ratingLabel(Number(r.rating))}</p>
               </div>
               <span className={`rounded-full px-2 py-1 text-xs font-semibold ${r.status === "approved" ? "bg-emerald-100 text-emerald-700" : r.status === "rejected" ? "bg-red-100 text-red-600" : "bg-amber-100 text-amber-700"}`}>{r.status}</span>
             </div>
@@ -84,8 +84,15 @@ export function ReviewsAdmin() {
 }
 
 function ratingLabel(n: number) {
-  const labels = ["", "⭐ 1 Star – Poor", "⭐⭐ 2 Stars – Fair", "⭐⭐⭐ 3 Stars – Good", "⭐⭐⭐⭐ 4 Stars – Very Good", "⭐⭐⭐⭐⭐ 5 Stars – Excellent"];
-  return labels[Math.round(Number(n))] || labels[5];
+  const labels: Record<number, string> = {
+    1: "1 Star – Poor",
+    2: "2 Stars – Fair",
+    3: "3 Stars – Good",
+    4: "4 Stars – Very Good",
+    5: "5 Stars – Excellent",
+  };
+  const i = Math.min(5, Math.max(1, Math.round(Number(n)) || 1));
+  return labels[i];
 }
 
 function ReviewForm({ title, review, onClose }: { title: string; review?: Review; onClose: () => void }) {
@@ -129,7 +136,7 @@ function ReviewForm({ title, review, onClose }: { title: string; review?: Review
         <div className="flex items-center justify-between"><h2 className="text-xl font-semibold">{title}</h2><button type="button" onClick={onClose}>×</button></div>
         <div className="mt-4 space-y-3">
           <div><Label>Customer Name</Label><Input value={name} onChange={(e) => setName(e.target.value)} /></div>
-          <div><Label>Star Rating</Label><div className="mt-1 flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" onClick={() => setRating(n)} className={`text-3xl leading-none ${n <= rating ? "text-[#f5b400]" : "text-pink-200"}`}>★</button>)}</div><p className="mt-1 text-sm font-medium">{ratingLabel(rating)}</p></div>
+          <div><Label>Star Rating</Label><div className="mt-1 flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" onClick={() => setRating(n)} className={`text-3xl leading-none ${n <= rating ? "text-[#f5b400]" : "text-pink-200"}`}>★</button>)}</div><p className="mt-2 rounded-xl bg-[#fff0f6] px-3 py-2 text-sm font-semibold text-[#5c2344]">{ratingLabel(Number(rating))}</p></div>
           <div><Label>Review Text</Label><textarea value={body} onChange={(e) => setBody(e.target.value)} className="mt-1 h-28 w-full rounded-xl border p-3 text-sm" /></div>
           <div className="grid grid-cols-2 gap-2"><div><Label>Date</Label><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div><div><Label>Time</Label><Input type="time" value={time} onChange={(e) => setTime(e.target.value)} /></div></div>
           <div>

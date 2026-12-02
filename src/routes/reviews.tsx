@@ -115,13 +115,11 @@ function ReviewsPage() {
         {reviews.map((r) => (
           <article key={r.id} className="rounded-3xl bg-white p-4 shadow-sm">
             <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="font-semibold text-[#3d2030]">{r.customer_name}</p>
-                <Stars value={Number(r.rating)} />
-                <p className="mt-1 text-sm font-medium text-[#5c2344]">{ratingLabel(Number(r.rating))}</p>
-              </div>
+              <p className="font-semibold text-[#3d2030]">{r.customer_name}</p>
               <p className="text-xs text-[#9a5b78]">{fmtWhen(r.created_at)}</p>
             </div>
+            <Stars value={Number(r.rating)} />
+            <p className="mt-1 text-sm font-semibold text-[#5c2344]">{ratingLabel(Number(r.rating))}</p>
             <p className="mt-2 text-sm text-[#5c2344]">{r.body}</p>
             {r.images?.length > 0 && (
               <div className="mt-3 flex gap-2 overflow-x-auto">
@@ -139,7 +137,7 @@ function ReviewsPage() {
             <p className="mt-1 rounded-xl bg-[#fff0f6] px-3 py-2 text-sm">{profile?.full_name || "Customer"}</p>
             <p className="mt-3 text-sm">Rating</p>
             <div className="mt-1 flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" onClick={() => setRating(n)}><Star className={`h-10 w-10 ${n <= rating ? "fill-[#f5b400] text-[#f5b400]" : "text-pink-200"}`} /></button>)}</div>
-            <p className="mt-2 text-sm font-semibold text-[#5c2344]">{ratingLabel(rating)}</p>
+            <p className="mt-2 rounded-xl bg-[#fff0f6] px-3 py-2 text-sm font-semibold text-[#5c2344]">{ratingLabel(rating)}</p>
             <p className="mt-3 text-sm">Review</p>
             <textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} className="mt-1 h-28 w-full rounded-xl border border-pink-100 p-3 text-sm" />
             <p className="mt-3 text-sm">Images</p>
@@ -168,9 +166,15 @@ function ReviewsPage() {
 }
 
 function ratingLabel(n: number) {
-  const labels = ["", "⭐ 1 Star – Poor", "⭐⭐ 2 Stars – Fair", "⭐⭐⭐ 3 Stars – Good", "⭐⭐⭐⭐ 4 Stars – Very Good", "⭐⭐⭐⭐⭐ 5 Stars – Excellent"];
-  const i = Math.round(Number(n));
-  return labels[i] || labels[5];
+  const labels: Record<number, string> = {
+    1: "1 Star – Poor",
+    2: "2 Stars – Fair",
+    3: "3 Stars – Good",
+    4: "4 Stars – Very Good",
+    5: "5 Stars – Excellent",
+  };
+  const i = Math.min(5, Math.max(1, Math.round(Number(n)) || 1));
+  return labels[i];
 }
 
 function Stars({ value }: { value: number }) {
